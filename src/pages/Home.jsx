@@ -1,7 +1,6 @@
 import {Link} from 'react-router-dom'
 import {Art,Title,Card,Slider} from '../components'
 import {products,categories,collections,reviews,BRAND} from '../data'
-import GalleryPreview from '../components/GalleryPreview'
 import MarqueeHero from '../components/MarqueeHero'
 import festiveDesktop from '../festive-edit-desktop.webp'
 import festiveMobile from '../festive-edit-mobile.webp'
@@ -53,6 +52,5 @@ export default function Home(){return <>
  <Banner color="bg-sindoor" imageDesktop={bridalDesktop} imageMobile={bridalMobile} alt="Bridal saree collection styled in a palace" eyebrow="The bridal edit" title="A love story, woven in Banarasi." subtitle="Meet the heirloom drapes made for your once-in-a-lifetime moments." cta="Explore bridal sarees"/>
  <section className="wrap"><Title to="/best-sellers">Best selling</Title><div className="catalog-grid grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">{products.filter(p=>p.best).slice(0,4).map(p=><Card key={p.id} p={p}/>)}</div></section>
  <section className="wrap mt-20"><Title to="/sarees">Top collections</Title><Slider items={collections.map((c,i)=>({...c,img:collectionImages[i]}))} render={(c,i)=><article className="store-card p-2"><Art img={c.img} i={i+1} label={c.name} className="aspect-square rounded-lg"/><h3 className="px-2 pb-2 pt-3 text-xl">{c.name}</h3></article>}/></section>
- <GalleryPreview/>
  <section className="wrap mt-20"><Title>Google reviews</Title><Slider items={reviews} basis="basis-full md:basis-[32%]" render={r=><blockquote className="store-card h-full border-t-4 border-zari p-6"><p className="text-zari" aria-label="5 stars">★★★★★</p><p className="my-3">{r.text}</p><cite>{r.name}</cite></blockquote>}/></section>
 </>}
