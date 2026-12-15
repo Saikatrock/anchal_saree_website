@@ -11,6 +11,7 @@ const links=[['/','Home'],['/about','About'],['/sarees','Sarees'],['/best-seller
 function RequireAccount({authenticated,children}){const location=useLocation();return authenticated?children:<Navigate to="/account" replace state={{from:location}}/>}
 export default function App(){
  const [open,setOpen]=useState(false),location=useLocation(),{pathname,search}=location
+ const [pageLoading,setPageLoading]=useState(true)
  const navigate=useNavigate()
  const [authenticated,setAuthenticated]=useState(()=>Boolean(localStorage.getItem('saree-token')))
  const [wishlist,setWishlist]=useState(()=>{try{return JSON.parse(localStorage.getItem('saree-wishlist')||'[]')}catch{return []}})
@@ -18,6 +19,7 @@ export default function App(){
  useEffect(()=>{const sync=()=>setAuthenticated(Boolean(localStorage.getItem('saree-token')));window.addEventListener('saree-auth-changed',sync);return()=>window.removeEventListener('saree-auth-changed',sync)},[])
  const guardedToggle=id=>{if(!authenticated){navigate('/account',{state:{from:location}});return}toggleWishlist(id)}
  useEffect(()=>{window.scrollTo(0,0);setOpen(false)},[pathname,search])
+ useEffect(()=>{setPageLoading(true);const timer=window.setTimeout(()=>setPageLoading(false),350);return()=>window.clearTimeout(timer)},[pathname,search])
  useEffect(()=>{if(!open)return;const close=e=>e.key==='Escape'&&setOpen(false);document.body.style.overflow='hidden';window.addEventListener('keydown',close);return()=>{document.body.style.overflow='';window.removeEventListener('keydown',close)}},[open])
  return <StoreContext.Provider value={{wishlist,toggleWishlist:guardedToggle,authenticated}}><>
  
@@ -36,6 +38,7 @@ export default function App(){
    <Route path="/about" element={<About/>}/><Route path="/gallery" element={<Gallery/>}/><Route path="/contact" element={<Contact/>}/><Route path="/order" element={<RequireAccount authenticated={authenticated}><Order/></RequireAccount>}/>
    <Route path="/wishlist" element={<RequireAccount authenticated={authenticated}><Wishlist/></RequireAccount>}/><Route path="/account" element={<Account/>}/><Route path="/admin" element={<Admin/>}/>
   </Routes></main>
+  {pageLoading&&<div className="fixed inset-0 z-[100] grid place-items-center bg-ivory/90 backdrop-blur-sm" role="status" aria-live="polite" aria-label="Loading page"><div className="flex flex-col items-center gap-4"><span className="size-12 animate-spin rounded-full border-4 border-sindoor/20 border-t-sindoor" aria-hidden="true"/><span className="text-sm font-semibold tracking-wide text-ink">Loading…</span></div></div>}
   <a href={wa('Hello, I want to know about your sarees')} target="_blank" rel="noreferrer" className="wa-gradient fixed bottom-4 right-4 z-40 px-5 py-3 font-bold text-white">WhatsApp</a>
   <footer className="mt-20 bg-ink pb-20 text-ivory">
    <div className="wrap grid gap-10 pt-12 md:grid-cols-4">
